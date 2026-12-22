@@ -1,3 +1,4 @@
+import Companies from "./pages/Companies"
 import Contacts from "./pages/Contacts"
 import Dashboard from "./pages/Dashboard"
 import {
@@ -24,7 +25,7 @@ export default function App() {
         <Route path="/" element={<MainLayout />}>
           <Route index element={<Dashboard />} />
           <Route path="contacts" element={<Contacts />} />
-          <Route path="companies" element={<PlaceholderPage title="Companies" />} />
+          <Route path="companies" element={<Companies />} />
           <Route path="pipeline" element={<PlaceholderPage title="Pipeline" />} />
           <Route path="tasks" element={<PlaceholderPage title="Tasks" />} />
           <Route path="analytics" element={<PlaceholderPage title="Analytics" />} />
