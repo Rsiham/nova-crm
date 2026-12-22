@@ -1,3 +1,4 @@
+import Contacts from "./pages/Contacts"
 import Dashboard from "./pages/Dashboard"
 import {
   BrowserRouter,
@@ -22,7 +23,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<MainLayout />}>
           <Route index element={<Dashboard />} />
-          <Route path="contacts" element={<PlaceholderPage title="Contacts" />} />
+          <Route path="contacts" element={<Contacts />} />
           <Route path="companies" element={<PlaceholderPage title="Companies" />} />
           <Route path="pipeline" element={<PlaceholderPage title="Pipeline" />} />
           <Route path="tasks" element={<PlaceholderPage title="Tasks" />} />

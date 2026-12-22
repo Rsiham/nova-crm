@@ -1,0 +1,126 @@
+.contacts-page h1 {
+  margin-bottom: 8px;
+}
+
+.contacts-page > p {
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+.contacts-panel {
+  background: white;
+  border: 1px solid #e9edf3;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.contacts-toolbar {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.contacts-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #64748b;
+  flex: 1;
+}
+
+.contacts-search input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  color: #172338;
+  font: inherit;
+}
+
+.contacts-toolbar select {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: white;
+  color: #172338;
+}
+
+.contacts-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  margin-bottom: 16px;
+}
+
+.contacts-table-wrapper {
+  overflow-x: auto;
+}
+
+.contacts-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.contacts-table th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.contacts-table th,
+.contacts-table td {
+  padding: 16px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.contact-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-name small {
+  display: block;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.contact-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ede9fe;
+  color: #6955ce;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+.contact-status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.contact-status.customer {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.contact-status.lead {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.contact-status.prospect {
+  background: #fef3c7;
+  color: #92400e;
+}
