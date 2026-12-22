@@ -1,10 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import type {
   Contact,
   ContactRequest,
   ContactStatus
 } from '../types/contact'
+import type { Company } from '../types/company'
+import { getCompanies } from '../services/companyService'
 import './ContactForm.css'
 
 interface ContactFormProps {
@@ -24,9 +26,35 @@ export default function ContactForm({
     email: contact?.email ?? '',
     phone: contact?.phone ?? '',
     company: contact?.company ?? '',
+    companyId: contact?.companyId ?? null,
     jobTitle: contact?.jobTitle ?? '',
     status: contact?.status ?? 'LEAD'
   })
+
+  const [companies, setCompanies] = useState<Company[]>([])
+  const [loadingCompanies, setLoadingCompanies] = useState(true)
+  const [companyError, setCompanyError] = useState('')
+
+  useEffect(() => {
+    let active = true
+
+    getCompanies()
+      .then(data => {
+        if (active) setCompanies(data)
+      })
+      .catch(() => {
+        if (active) {
+          setCompanyError('Unable to load companies')
+        }
+      })
+      .finally(() => {
+        if (active) setLoadingCompanies(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
 
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -43,7 +71,7 @@ export default function ContactForm({
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (saving) return
+    if (saving || loadingCompanies || companyError) return
 
     setSaving(true)
     setError('')
@@ -130,12 +158,41 @@ export default function ContactForm({
 
             <label>
               Company
-              <input
-                value={form.company ?? ''}
-                onChange={e =>
-                  updateField('company', e.target.value)
+              <select
+                disabled={loadingCompanies || !!companyError || saving}
+                value={
+                  form.companyId ??
+                  (form.company ? 'legacy' : '')
                 }
-              />
+                onChange={e => {
+                  const value = e.target.value
+                  const selected = companies.find(
+                    company => company.id === Number(value)
+                  )
+
+                  setForm(previous => ({
+                    ...previous,
+                    companyId: selected?.id ?? null,
+                    company: selected?.name ?? null
+                  }))
+                }}
+              >
+                <option value="">
+                  {loadingCompanies ? 'Loading...' : 'No company'}
+                </option>
+
+                {form.companyId === null && form.company && (
+                  <option value="legacy" disabled>
+                    {form.company} (unlinked)
+                  </option>
+                )}
+
+                {companies.map(company => (
+                  <option key={company.id} value={company.id}>
+                    {company.name}
+                  </option>
+                ))}
+              </select>
             </label>
 
             <label>
@@ -166,6 +223,12 @@ export default function ContactForm({
             </label>
           </div>
 
+          {companyError && (
+            <p className="contact-form-error" role="alert">
+              {companyError}
+            </p>
+          )}
+
           {error && (
             <p className="contact-form-error" role="alert">
               {error}
@@ -184,7 +247,7 @@ export default function ContactForm({
             <button
               type="submit"
               className="contact-primary-button"
-              disabled={saving}
+              disabled={saving || loadingCompanies || !!companyError}
             >
               {saving ? 'Saving...' : 'Save contact'}
             </button>

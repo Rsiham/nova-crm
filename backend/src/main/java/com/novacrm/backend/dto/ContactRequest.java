@@ -26,6 +26,8 @@ public record ContactRequest(
     @Size(max = 150)
     String company,
 
+    Long companyId,
+
     @Size(max = 150)
     String jobTitle,
 

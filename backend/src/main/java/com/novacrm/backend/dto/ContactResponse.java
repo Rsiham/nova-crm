@@ -10,6 +10,8 @@ public record ContactResponse(
     String email,
     String phone,
     String company,
+
+    Long companyId,
     String jobTitle,
     ContactStatus status,
     LocalDateTime createdAt

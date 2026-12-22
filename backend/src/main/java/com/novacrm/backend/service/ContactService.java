@@ -3,6 +3,8 @@ package com.novacrm.backend.service;
 import com.novacrm.backend.dto.ContactRequest;
 import com.novacrm.backend.dto.ContactResponse;
 import com.novacrm.backend.model.Contact;
+import com.novacrm.backend.model.Company;
+import com.novacrm.backend.repository.CompanyRepository;
 import com.novacrm.backend.model.ContactStatus;
 import com.novacrm.backend.repository.ContactRepository;
 import org.springframework.stereotype.Service;
@@ -18,8 +20,14 @@ public class ContactService {
 
     private final ContactRepository contactRepository;
 
-    public ContactService(ContactRepository contactRepository) {
+    private final CompanyRepository companyRepository;
+
+    public ContactService(
+        ContactRepository contactRepository,
+        CompanyRepository companyRepository
+    ) {
         this.contactRepository = contactRepository;
+        this.companyRepository = companyRepository;
     }
 
     @Transactional(readOnly = true)
@@ -62,7 +70,18 @@ public class ContactService {
         contact.setLastName(request.lastName());
         contact.setEmail(request.email());
         contact.setPhone(request.phone());
-        contact.setCompany(request.company());
+        if (request.companyId() != null) {
+            Company company = companyRepository
+                .findById(request.companyId())
+                .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Company not found"));
+
+            contact.setCompanyEntity(company);
+            contact.setCompany(company.getName());
+        } else {
+            contact.setCompanyEntity(null);
+            contact.setCompany(request.company());
+        }
         contact.setJobTitle(request.jobTitle());
 
         if (request.status() != null) {
@@ -79,7 +98,12 @@ public class ContactService {
             contact.getLastName(),
             contact.getEmail(),
             contact.getPhone(),
-            contact.getCompany(),
+            contact.getCompanyEntity() != null
+                ? contact.getCompanyEntity().getName()
+                : contact.getCompany(),
+            contact.getCompanyEntity() != null
+                ? contact.getCompanyEntity().getId()
+                : null,
             contact.getJobTitle(),
             contact.getStatus(),
             contact.getCreatedAt()

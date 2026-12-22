@@ -24,6 +24,10 @@ public class Contact {
 
     private String company;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "company_id")
+    private Company companyEntity;
+
     private String jobTitle;
 
     @Enumerated(EnumType.STRING)
@@ -83,6 +87,14 @@ public class Contact {
 
     public void setCompany(String company) {
         this.company = company;
+    }
+
+    public Company getCompanyEntity() {
+        return companyEntity;
+    }
+
+    public void setCompanyEntity(Company companyEntity) {
+        this.companyEntity = companyEntity;
     }
 
     public String getJobTitle() {

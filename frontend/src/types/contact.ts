@@ -7,6 +7,7 @@ export interface Contact {
   email: string | null
   phone: string | null
   company: string | null
+  companyId: number | null
   jobTitle: string | null
   status: ContactStatus
   createdAt: string

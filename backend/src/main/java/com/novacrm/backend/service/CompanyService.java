@@ -4,6 +4,7 @@ import com.novacrm.backend.dto.CompanyRequest;
 import com.novacrm.backend.dto.CompanyResponse;
 import com.novacrm.backend.model.Company;
 import com.novacrm.backend.repository.CompanyRepository;
+import com.novacrm.backend.repository.ContactRepository;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,8 +19,14 @@ public class CompanyService {
 
     private final CompanyRepository repository;
 
-    public CompanyService(CompanyRepository repository) {
+    private final ContactRepository contactRepository;
+
+    public CompanyService(
+        CompanyRepository repository,
+        ContactRepository contactRepository
+    ) {
         this.repository = repository;
+        this.contactRepository = contactRepository;
     }
 
     @Transactional(readOnly = true)
@@ -49,6 +56,13 @@ public class CompanyService {
 
     public void deleteCompany(Long id) {
         Company company = findCompany(id);
+        if (contactRepository.existsByCompanyEntity_Id(id)) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Cannot delete a company with associated contacts"
+            );
+        }
+
         repository.delete(company);
     }
 
