@@ -124,3 +124,67 @@
   background: #fef3c7;
   color: #92400e;
 }
+
+.contacts-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.add-contact-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.add-contact-button:hover:not(:disabled) {
+  background: #5741ad;
+}
+
+.add-contact-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contact-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-row-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.edit-contact {
+  color: #6750c5;
+}
+
+.edit-contact:hover {
+  background: #ede9fe;
+}
+
+.delete-contact {
+  color: #dc2626;
+}
+
+.delete-contact:hover {
+  background: #fee2e2;
+}
+
+.contact-row-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
