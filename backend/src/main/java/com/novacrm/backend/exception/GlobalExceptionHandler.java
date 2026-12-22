@@ -41,8 +41,8 @@ public class GlobalExceptionHandler {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("status", ex.getStatusCode().value());
         body.put("message",
-            ex.getStatusCode().value() == 404
-                ? "Contact not found"
+            ex.getReason() != null
+                ? ex.getReason()
                 : "Request failed");
 
         return ResponseEntity.status(ex.getStatusCode()).body(body);
