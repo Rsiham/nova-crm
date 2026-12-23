@@ -1,3 +1,4 @@
+import Tasks from "./pages/Tasks"
 import Pipeline from "./pages/Pipeline"
 import Companies from "./pages/Companies"
 import Contacts from "./pages/Contacts"
@@ -28,7 +29,7 @@ export default function App() {
           <Route path="contacts" element={<Contacts />} />
           <Route path="companies" element={<Companies />} />
           <Route path="pipeline" element={<Pipeline />} />
-          <Route path="tasks" element={<PlaceholderPage title="Tasks" />} />
+          <Route path="tasks" element={<Tasks />} />
           <Route path="analytics" element={<PlaceholderPage title="Analytics" />} />
           <Route path="settings" element={<PlaceholderPage title="Settings" />} />
           <Route path="*" element={<PlaceholderPage title="Page not found" />} />

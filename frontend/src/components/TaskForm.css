@@ -1,0 +1,108 @@
+.task-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.task-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  color: #1e293b;
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.task-modal h2 {
+  margin: 0 0 20px;
+  font-size: 22px;
+}
+
+.task-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.task-modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.task-modal input,
+.task-modal select,
+.task-modal textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 11px;
+  background: white;
+  color: #1e293b;
+  font: inherit;
+}
+
+.task-modal input:focus,
+.task-modal select:focus,
+.task-modal textarea:focus {
+  outline: 2px solid #a78bfa;
+  border-color: #6750c5;
+}
+
+.task-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.task-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.task-form-actions button {
+  padding: 11px 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.task-form-actions button[type="submit"] {
+  background: #6750c5;
+  color: white;
+  border-color: #6750c5;
+}
+
+.task-form-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.task-form-error {
+  padding: 12px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  .task-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

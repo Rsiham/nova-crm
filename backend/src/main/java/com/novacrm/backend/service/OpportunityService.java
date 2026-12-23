@@ -15,6 +15,8 @@ import java.util.List;
 @Transactional
 public class OpportunityService {
 
+    private final TaskRepository taskRepository;
+
     private final OpportunityRepository repository;
     private final CompanyRepository companyRepository;
     private final ContactRepository contactRepository;
@@ -22,8 +24,10 @@ public class OpportunityService {
     public OpportunityService(
         OpportunityRepository repository,
         CompanyRepository companyRepository,
-        ContactRepository contactRepository
+        ContactRepository contactRepository,
+        TaskRepository taskRepository
     ) {
+        this.taskRepository = taskRepository;
         this.repository = repository;
         this.companyRepository = companyRepository;
         this.contactRepository = contactRepository;
@@ -69,7 +73,16 @@ public class OpportunityService {
     }
 
     public void deleteOpportunity(Long id) {
-        repository.delete(findOpportunity(id));
+        Opportunity opportunity = findOpportunity(id);
+
+        if (taskRepository.existsByOpportunity_Id(id)) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Cannot delete a opportunity with associated tasks"
+            );
+        }
+
+        repository.delete(opportunity);
     }
 
     private Opportunity findOpportunity(Long id) {
@@ -84,6 +97,26 @@ public class OpportunityService {
         Opportunity opportunity,
         OpportunityRequest request
     ) {
+        if (opportunity.getId() != null) {
+            Long currentCompanyId = opportunity.getCompany() == null
+                ? null : opportunity.getCompany().getId();
+
+            Long currentContactId = opportunity.getContact() == null
+                ? null : opportunity.getContact().getId();
+
+            boolean associationChanged =
+                !java.util.Objects.equals(currentCompanyId, request.companyId())
+                || !java.util.Objects.equals(currentContactId, request.contactId());
+
+            if (associationChanged
+                && taskRepository.existsByOpportunity_Id(opportunity.getId())) {
+                throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Association change conflicts with associated tasks"
+                );
+            }
+        }
+
         Company company = null;
         Contact contact = null;
 

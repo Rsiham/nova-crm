@@ -8,6 +8,7 @@ import com.novacrm.backend.repository.CompanyRepository;
 import com.novacrm.backend.model.ContactStatus;
 import com.novacrm.backend.repository.ContactRepository;
 import com.novacrm.backend.repository.OpportunityRepository;
+import com.novacrm.backend.repository.TaskRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -19,6 +20,8 @@ import java.util.List;
 @Transactional
 public class ContactService {
 
+    private final TaskRepository taskRepository;
+
     private final ContactRepository contactRepository;
     private final OpportunityRepository opportunityRepository;
 
@@ -27,8 +30,10 @@ public class ContactService {
     public ContactService(
         ContactRepository contactRepository,
         CompanyRepository companyRepository,
-        OpportunityRepository opportunityRepository
+        OpportunityRepository opportunityRepository,
+        TaskRepository taskRepository
     ) {
+        this.taskRepository = taskRepository;
         this.contactRepository = contactRepository;
         this.opportunityRepository = opportunityRepository;
         this.companyRepository = companyRepository;
@@ -69,6 +74,13 @@ public class ContactService {
             );
         }
 
+        if (taskRepository.existsByContact_Id(id)) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Cannot delete a contact with associated tasks"
+            );
+        }
+
         contactRepository.delete(contact);
     }
 
@@ -79,6 +91,20 @@ public class ContactService {
     }
 
     private void applyRequest(Contact contact, ContactRequest request) {
+        if (contact.getId() != null) {
+            Long currentCompanyId = contact.getCompanyEntity() == null
+                ? null : contact.getCompanyEntity().getId();
+
+            if (!java.util.Objects.equals(currentCompanyId, request.companyId())
+                && (taskRepository.existsByContact_Id(contact.getId())
+                || taskRepository.existsByOpportunity_Contact_Id(contact.getId()))) {
+                throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Company change conflicts with associated tasks"
+                );
+            }
+        }
+
 
         if (contact.getId() != null) {
             Long companyId = request.companyId();

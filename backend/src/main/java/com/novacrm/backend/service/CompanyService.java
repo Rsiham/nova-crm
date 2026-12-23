@@ -7,6 +7,7 @@ import com.novacrm.backend.repository.CompanyRepository;
 import com.novacrm.backend.repository.ContactRepository;
 
 import com.novacrm.backend.repository.OpportunityRepository;
+import com.novacrm.backend.repository.TaskRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -18,6 +19,8 @@ import java.util.List;
 @Transactional
 public class CompanyService {
 
+    private final TaskRepository taskRepository;
+
     private final CompanyRepository repository;
 
     private final ContactRepository contactRepository;
@@ -26,8 +29,10 @@ public class CompanyService {
     public CompanyService(
         CompanyRepository repository,
         ContactRepository contactRepository,
-        OpportunityRepository opportunityRepository
+        OpportunityRepository opportunityRepository,
+        TaskRepository taskRepository
     ) {
+        this.taskRepository = taskRepository;
         this.repository = repository;
         this.contactRepository = contactRepository;
         this.opportunityRepository = opportunityRepository;
@@ -71,6 +76,13 @@ public class CompanyService {
             throw new ResponseStatusException(
                 HttpStatus.CONFLICT,
                 "Cannot delete a company with associated opportunities"
+            );
+        }
+
+        if (taskRepository.existsByCompany_Id(id)) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Cannot delete a company with associated tasks"
             );
         }
 
