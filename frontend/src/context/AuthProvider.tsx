@@ -61,14 +61,9 @@ export function AuthProvider({
 
     const remaining = expiresAt - Date.now()
 
-    if (remaining <= 0) {
-      logout()
-      return
-    }
-
     const timer = window.setTimeout(
       logout,
-      remaining
+      Math.max(0, remaining)
     )
 
     return () => window.clearTimeout(timer)
