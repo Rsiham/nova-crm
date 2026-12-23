@@ -40,4 +40,30 @@ public interface OpportunityRepository
     );
 
     java.util.List<Opportunity> findTop5ByOrderByCreatedAtDesc();
+
+    @Query("""
+        SELECT YEAR(o.expectedCloseDate),
+               MONTH(o.expectedCloseDate),
+               SUM(o.amount),
+               COUNT(o)
+        FROM Opportunity o
+        WHERE o.expectedCloseDate IS NOT NULL
+          AND o.stage NOT IN :closedStages
+          AND o.expectedCloseDate >= :startDate
+          AND o.expectedCloseDate < :endDate
+        GROUP BY YEAR(o.expectedCloseDate),
+                 MONTH(o.expectedCloseDate)
+        ORDER BY YEAR(o.expectedCloseDate),
+                 MONTH(o.expectedCloseDate)
+        """)
+    java.util.List<Object[]> findSalesForecast(
+        @Param("closedStages")
+        Collection<OpportunityStage> closedStages,
+
+        @Param("startDate")
+        java.time.LocalDate startDate,
+
+        @Param("endDate")
+        java.time.LocalDate endDate
+    );
 }

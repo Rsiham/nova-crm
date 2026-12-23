@@ -11,4 +11,8 @@ public interface ContactRepository extends JpaRepository<Contact, Long> {
 
 
     java.util.List<Contact> findTop5ByOrderByCreatedAtDesc();
+
+    long countByStatus(
+        com.novacrm.backend.model.ContactStatus status
+    );
 }
