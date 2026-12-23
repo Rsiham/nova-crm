@@ -1,3 +1,4 @@
+import { useAuth } from '../context/AuthContext'
 import RecentActivities from '../components/RecentActivities'
 import UpcomingTasks from '../components/UpcomingTasks'
 import { updateTaskStatus } from '../services/taskService'
@@ -27,6 +28,7 @@ const formatMoney = (value: number) =>
   }).format(value)
 
 export default function Dashboard() {
+  const { user } = useAuth()
   const [data, setData] = useState<DashboardData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -68,7 +70,7 @@ export default function Dashboard() {
     <section className="dashboard">
       <header className="dashboard-heading">
         <h1>Dashboard</h1>
-        <p>Welcome back, Siham!</p>
+        <p>Welcome back, {user?.firstName}!</p>
         <p>Here is your business overview.</p>
       </header>
 

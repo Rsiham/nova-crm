@@ -37,3 +37,29 @@
 .page-content {
   padding: 28px;
 }
+
+.topbar-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar-logout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #64748b;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.topbar-logout:hover {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}

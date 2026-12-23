@@ -1,3 +1,5 @@
+import { useAuth } from '../context/AuthContext'
+import { getInitials, getFullName, getRoleLabel } from '../utils/userUtils'
 import {
   LayoutDashboard,
   Users,
@@ -23,6 +25,7 @@ const menuItems = [
 ]
 
 export default function Sidebar() {
+  const { user } = useAuth()
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
@@ -49,10 +52,10 @@ export default function Sidebar() {
       </nav>
 
       <div className="sidebar-profile">
-        <div className="avatar">SR</div>
+        <div className="avatar">{getInitials(user)}</div>
         <div>
-          <strong>Siham Rafai</strong>
-          <small>Administrator</small>
+          <strong>{getFullName(user)}</strong>
+          <small>{getRoleLabel(user)}</small>
         </div>
       </div>
     </aside>

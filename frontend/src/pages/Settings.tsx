@@ -1,3 +1,5 @@
+import { useAuth } from '../context/AuthContext'
+import { getInitials, getFullName, getRoleLabel } from '../utils/userUtils'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Building2, Globe, Shield, Save, UserRound } from 'lucide-react'
@@ -13,6 +15,7 @@ function SettingsForm({
   settings: WorkspaceSettings
 }) {
   const { saveSettings } = useSettings()
+  const { isAdmin } = useAuth()
 
   const [workspaceName, setWorkspaceName] =
     useState(settings.workspaceName)
@@ -37,6 +40,8 @@ function SettingsForm({
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
+
+    if (!isAdmin || saving) return
 
     setSaving(true)
     setSuccess('')
@@ -71,6 +76,10 @@ function SettingsForm({
         </div>
       </div>
 
+      {!isAdmin && (
+        <p>Only administrators can modify workspace settings.</p>
+      )}
+
       <div className="settings-fields">
         <label>
           Workspace name
@@ -79,7 +88,7 @@ function SettingsForm({
             onChange={(e) => setWorkspaceName(e.target.value)}
             required
             maxLength={100}
-            disabled={saving}
+            disabled={saving || !isAdmin}
           />
         </label>
 
@@ -101,7 +110,7 @@ function SettingsForm({
           <select
             value={timeZone}
             onChange={(e) => setTimeZone(e.target.value)}
-            disabled={saving}
+            disabled={saving || !isAdmin}
           >
             {timeZones.map((zone) => (
               <option key={zone} value={zone}>
@@ -127,7 +136,7 @@ function SettingsForm({
       <button
         type="submit"
         className="settings-save"
-        disabled={saving || !workspaceName.trim()}
+        disabled={saving || !isAdmin || !workspaceName.trim()}
       >
         <Save size={18} />
         {saving ? 'Saving...' : 'Save Changes'}
@@ -137,6 +146,7 @@ function SettingsForm({
 }
 
 export default function Settings() {
+  const { user } = useAuth()
   const { settings, loading, error } = useSettings()
 
   if (loading) return <p>Loading settings...</p>
@@ -157,20 +167,21 @@ export default function Settings() {
           <UserRound size={22} />
           <div>
             <h2>Profile</h2>
-            <p>Current demo profile</p>
+            <p>Your authenticated account</p>
           </div>
         </div>
 
         <div className="settings-profile">
-          <div className="settings-avatar">SR</div>
+          <div className="settings-avatar">{getInitials(user)}</div>
           <div>
-            <strong>Siham Rafai</strong>
-            <p>Demo user</p>
+            <strong>{getFullName(user)}</strong>
+            <p>{user?.email}</p>
+            <p>{getRoleLabel(user)}</p>
           </div>
         </div>
 
         <small>
-          Profile editing will be available after authentication.
+          Profile editing is not available yet.
         </small>
       </section>
 
@@ -190,7 +201,7 @@ export default function Settings() {
         </button>
 
         <small>
-          Authentication and password management coming soon.
+          JWT authentication is enabled. Password management is not available yet.
         </small>
       </section>
     </section>

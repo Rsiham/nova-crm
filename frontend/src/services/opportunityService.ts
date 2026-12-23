@@ -1,56 +1,22 @@
+import { apiRequest } from './apiClient'
 import type {
   Opportunity,
   OpportunityRequest,
   OpportunityStage
 } from '../types/opportunity'
 
-const API_URL =
-  import.meta.env.VITE_API_URL ||
-  'http://localhost:8082/api'
-
-async function request<T>(
-  endpoint: string,
-  options: RequestInit = {}
-): Promise<T> {
-  const response = await fetch(
-    `${API_URL}${endpoint}`,
-    {
-      ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-      }
-    }
-  )
-
-  if (!response.ok) {
-    const error = await response.json().catch(() => null)
-
-    throw new Error(
-      error?.message ||
-      `Request failed: ${response.status}`
-    )
-  }
-
-  if (response.status === 204) {
-    return undefined as T
-  }
-
-  return response.json() as Promise<T>
-}
-
 export function getOpportunities() {
-  return request<Opportunity[]>('/opportunities')
+  return apiRequest<Opportunity[]>('/opportunities')
 }
 
 export function getOpportunityById(id: number) {
-  return request<Opportunity>(`/opportunities/${id}`)
+  return apiRequest<Opportunity>(`/opportunities/${id}`)
 }
 
 export function createOpportunity(
   data: OpportunityRequest
 ) {
-  return request<Opportunity>('/opportunities', {
+  return apiRequest<Opportunity>('/opportunities', {
     method: 'POST',
     body: JSON.stringify(data)
   })
@@ -60,7 +26,7 @@ export function updateOpportunity(
   id: number,
   data: OpportunityRequest
 ) {
-  return request<Opportunity>(`/opportunities/${id}`, {
+  return apiRequest<Opportunity>(`/opportunities/${id}`, {
     method: 'PUT',
     body: JSON.stringify(data)
   })
@@ -70,7 +36,7 @@ export function updateOpportunityStage(
   id: number,
   stage: OpportunityStage
 ) {
-  return request<Opportunity>(
+  return apiRequest<Opportunity>(
     `/opportunities/${id}/stage`,
     {
       method: 'PATCH',
@@ -80,7 +46,7 @@ export function updateOpportunityStage(
 }
 
 export function deleteOpportunity(id: number) {
-  return request<void>(`/opportunities/${id}`, {
+  return apiRequest<void>(`/opportunities/${id}`, {
     method: 'DELETE'
   })
 }
