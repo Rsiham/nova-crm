@@ -1,53 +1,54 @@
 import {
-  AreaChart,
-  Area,
+  BarChart,
+  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
+  Cell,
 } from 'recharts'
 
-const data = [
-  { month: 'Jan', revenue: 8000 },
-  { month: 'Feb', revenue: 12000 },
-  { month: 'Mar', revenue: 10500 },
-  { month: 'Apr', revenue: 16000 },
-  { month: 'May', revenue: 14000 },
-  { month: 'Jun', revenue: 24000 },
-]
+interface RevenueChartProps {
+  wonRevenue: number
+  pipelineValue: number
+}
 
-export default function RevenueChart() {
+export default function RevenueChart({
+  wonRevenue,
+  pipelineValue,
+}: RevenueChartProps) {
+  const data = [
+    {
+      name: 'Won deals',
+      amount: wonRevenue,
+      color: '#16a34a',
+    },
+    {
+      name: 'Open pipeline',
+      amount: pipelineValue,
+      color: '#6955ce',
+    },
+  ]
+
   return (
     <article className="chart-card">
-      <h2>Revenue Overview</h2>
-      <p>Monthly revenue (CAD)</p>
+      <h2>Sales Value</h2>
+      <p>Current opportunity value (CAD)</p>
 
       <ResponsiveContainer width="100%" height={280}>
-        <AreaChart data={data}>
-          <defs>
-            <linearGradient
-              id="revenueGradient"
-              x1="0" y1="0" x2="0" y2="1"
-            >
-              <stop offset="5%" stopColor="#6955ce" stopOpacity={0.3} />
-              <stop offset="95%" stopColor="#6955ce" stopOpacity={0} />
-            </linearGradient>
-          </defs>
-
+        <BarChart data={data}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
-          <XAxis dataKey="month" />
+          <XAxis dataKey="name" />
           <YAxis tickFormatter={(value) => `$${value / 1000}k`} />
           <Tooltip />
 
-          <Area
-            type="monotone"
-            dataKey="revenue"
-            stroke="#6955ce"
-            strokeWidth={3}
-            fill="url(#revenueGradient)"
-          />
-        </AreaChart>
+          <Bar dataKey="amount" radius={[6, 6, 0, 0]}>
+            {data.map((item) => (
+              <Cell key={item.name} fill={item.color} />
+            ))}
+          </Bar>
+        </BarChart>
       </ResponsiveContainer>
     </article>
   )

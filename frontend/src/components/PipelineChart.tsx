@@ -8,14 +8,37 @@ import {
   Cell,
 } from 'recharts'
 
-const data = [
-  { stage: 'New leads', count: 14, color: '#6955ce' },
-  { stage: 'Qualified', count: 10, color: '#3b82f6' },
-  { stage: 'Proposal', count: 8, color: '#eab308' },
-  { stage: 'Won', count: 6, color: '#16a34a' },
-]
+import type { PipelineStageStats } from '../types/dashboard'
 
-export default function PipelineChart() {
+const labels = {
+  NEW: 'New',
+  QUALIFIED: 'Qualified',
+  PROPOSAL: 'Proposal',
+  NEGOTIATION: 'Negotiation',
+  WON: 'Won',
+  LOST: 'Lost',
+}
+
+const colors = {
+  NEW: '#94a3b8',
+  QUALIFIED: '#3b82f6',
+  PROPOSAL: '#6955ce',
+  NEGOTIATION: '#f59e0b',
+  WON: '#16a34a',
+  LOST: '#ef4444',
+}
+
+export default function PipelineChart({
+  pipeline,
+}: {
+  pipeline: PipelineStageStats[]
+}) {
+  const data = pipeline.map((item) => ({
+    stage: labels[item.stage],
+    count: item.count,
+    color: colors[item.stage],
+  }))
+
   return (
     <article className="chart-card">
       <h2>Sales Pipeline</h2>
@@ -24,11 +47,7 @@ export default function PipelineChart() {
       <ResponsiveContainer width="100%" height={280}>
         <BarChart data={data} layout="vertical">
           <XAxis type="number" allowDecimals={false} />
-          <YAxis
-            type="category"
-            dataKey="stage"
-            width={90}
-          />
+          <YAxis type="category" dataKey="stage" width={100} />
           <Tooltip />
 
           <Bar dataKey="count" radius={[0, 6, 6, 0]}>

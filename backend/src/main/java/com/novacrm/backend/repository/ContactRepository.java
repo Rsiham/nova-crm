@@ -9,4 +9,6 @@ public interface ContactRepository extends JpaRepository<Contact, Long> {
 
     boolean existsByCompanyEntity_Id(Long companyId);
 
+
+    java.util.List<Contact> findTop5ByOrderByCreatedAtDesc();
 }

@@ -1,51 +1,81 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { CircleCheck } from 'lucide-react'
 
-const initialTasks = [
-  { id: 1, title: 'Follow up with Acme', due: 'Today', done: false },
-  { id: 2, title: 'Send sales proposal', due: 'Tomorrow', done: false },
-  { id: 3, title: 'Prepare client meeting', due: 'Dec 23', done: false },
-  { id: 4, title: 'Update contact records', due: 'Dec 24', done: false },
-]
+import type { UpcomingTask } from '../types/dashboard'
 
-export default function UpcomingTasks() {
-  const [tasks, setTasks] = useState(initialTasks)
+interface UpcomingTasksProps {
+  tasks: UpcomingTask[]
+  completed: number
+  total: number
+  onComplete: (id: number) => Promise<void>
+}
 
-  function toggleTask(id: number) {
-    setTasks((previousTasks) =>
-      previousTasks.map((task) =>
-        task.id === id
-          ? { ...task, done: !task.done }
-          : task
+export default function UpcomingTasks({
+  tasks,
+  completed,
+  total,
+  onComplete,
+}: UpcomingTasksProps) {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  async function completeTask(id: number) {
+    if (busy) return
+
+    setBusy(true)
+    setError('')
+
+    try {
+      await onComplete(id)
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to complete task'
       )
-    )
+    } finally {
+      setBusy(false)
+    }
   }
-
-  const completed = tasks.filter((task) => task.done).length
 
   return (
     <section className="dashboard-panel">
       <h2>Upcoming Tasks</h2>
+
       <p className="panel-subtitle">
-        {completed} of {tasks.length} tasks completed
+        {completed} of {total} tasks completed
       </p>
+
+      {error && <p role="alert">{error}</p>}
+
+      {tasks.length === 0 && (
+        <div className="task-empty">
+          <CircleCheck size={32} color="#16a34a" />
+          <p>No open tasks with a due date.</p>
+        </div>
+      )}
 
       <div className="task-list">
         {tasks.map((task) => (
           <label className="task-row" key={task.id}>
             <input
               type="checkbox"
-              checked={task.done}
-              onChange={() => toggleTask(task.id)}
+              checked={false}
+              disabled={busy}
+              onChange={() => completeTask(task.id)}
             />
 
-            <span className={task.done ? 'task-done' : ''}>
-              {task.title}
-            </span>
+            <span>{task.title}</span>
 
-            <small className="task-due">{task.due}</small>
+            <small className="task-due">
+              {task.dueDate}
+            </small>
           </label>
         ))}
       </div>
+
+      <Link to="/tasks">View all tasks</Link>
     </section>
   )
 }
