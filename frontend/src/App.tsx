@@ -1,3 +1,5 @@
+import Settings from './pages/Settings'
+import SettingsProvider from './context/SettingsProvider'
 import Analytics from "./pages/Analytics"
 import Tasks from "./pages/Tasks"
 import Pipeline from "./pages/Pipeline"
@@ -23,6 +25,7 @@ function PlaceholderPage({ title }: { title: string }) {
 
 export default function App() {
   return (
+    <SettingsProvider>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<MainLayout />}>
@@ -32,10 +35,11 @@ export default function App() {
           <Route path="pipeline" element={<Pipeline />} />
           <Route path="tasks" element={<Tasks />} />
           <Route path="analytics" element={<Analytics />} />
-          <Route path="settings" element={<PlaceholderPage title="Settings" />} />
+          <Route path="settings" element={<Settings />} />
           <Route path="*" element={<PlaceholderPage title="Page not found" />} />
         </Route>
       </Routes>
     </BrowserRouter>
+    </SettingsProvider>
   )
 }

@@ -1,0 +1,165 @@
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1000px;
+}
+
+.settings-heading h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: #1e293b;
+}
+
+.settings-heading p {
+  color: #64748b;
+  margin: 0;
+}
+
+.settings-card {
+  background: white;
+  border: 1px solid #e8eaf0;
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.settings-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #6955ce;
+}
+
+.settings-card-heading h2 {
+  color: #1e293b;
+  font-size: 18px;
+  margin: 0 0 5px;
+}
+
+.settings-card-heading p,
+.settings-profile p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.settings-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.settings-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ede9fe;
+  color: #6955ce;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.settings-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.settings-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.settings-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.settings-fields input,
+.settings-fields select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #dce1ea;
+  border-radius: 8px;
+  background: white;
+  color: #1e293b;
+  font: inherit;
+}
+
+.settings-fields input:focus,
+.settings-fields select:focus {
+  outline: 2px solid #6955ce;
+  outline-offset: 1px;
+}
+
+.settings-fields input[readonly] {
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.settings-card small {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.settings-save,
+.settings-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-save {
+  background: #6955ce;
+  color: white;
+}
+
+.settings-secondary {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.settings-save:disabled,
+.settings-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.settings-success {
+  color: #15803d;
+  background: #f0fdf4;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.settings-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+@media (max-width: 700px) {
+  .settings-fields {
+    grid-template-columns: 1fr;
+  }
+}
