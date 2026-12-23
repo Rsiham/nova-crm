@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react'
+
 import {
   BrowserRouter,
   Routes,
@@ -10,14 +12,31 @@ import SettingsProvider from './context/SettingsProvider'
 import ProtectedRoute from './components/ProtectedRoute'
 import MainLayout from './layouts/MainLayout'
 
-import Login from './pages/Login'
-import Dashboard from './pages/Dashboard'
-import Contacts from './pages/Contacts'
-import Companies from './pages/Companies'
-import Pipeline from './pages/Pipeline'
-import Tasks from './pages/Tasks'
-import Analytics from './pages/Analytics'
-import Settings from './pages/Settings'
+const Login = lazy(() => import('./pages/Login'))
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Contacts = lazy(() => import('./pages/Contacts'))
+const Companies = lazy(() => import('./pages/Companies'))
+const Pipeline = lazy(() => import('./pages/Pipeline'))
+const Tasks = lazy(() => import('./pages/Tasks'))
+const Analytics = lazy(() => import('./pages/Analytics'))
+const Settings = lazy(() => import('./pages/Settings'))
+
+function PageLoader() {
+  return (
+    <div
+      role="status"
+      style={{
+        minHeight: '40vh',
+        display: 'grid',
+        placeItems: 'center',
+        color: '#7c3aed',
+        fontWeight: 500,
+      }}
+    >
+      Loading NovaCRM...
+    </div>
+  )
+}
 
 function PlaceholderPage({ title }: { title: string }) {
   return (
@@ -32,6 +51,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <Suspense fallback={<PageLoader />}>
         <Routes>
 
           <Route path="/login" element={<Login />} />
@@ -66,6 +86,7 @@ export default function App() {
           </Route>
 
         </Routes>
+        </Suspense>
       </AuthProvider>
     </BrowserRouter>
   )
