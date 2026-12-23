@@ -7,6 +7,7 @@ import com.novacrm.backend.model.Company;
 import com.novacrm.backend.repository.CompanyRepository;
 import com.novacrm.backend.model.ContactStatus;
 import com.novacrm.backend.repository.ContactRepository;
+import com.novacrm.backend.repository.OpportunityRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -19,14 +20,17 @@ import java.util.List;
 public class ContactService {
 
     private final ContactRepository contactRepository;
+    private final OpportunityRepository opportunityRepository;
 
     private final CompanyRepository companyRepository;
 
     public ContactService(
         ContactRepository contactRepository,
-        CompanyRepository companyRepository
+        CompanyRepository companyRepository,
+        OpportunityRepository opportunityRepository
     ) {
         this.contactRepository = contactRepository;
+        this.opportunityRepository = opportunityRepository;
         this.companyRepository = companyRepository;
     }
 
@@ -56,7 +60,16 @@ public class ContactService {
     }
 
     public void deleteContact(Long id) {
-        contactRepository.delete(findContact(id));
+        Contact contact = findContact(id);
+
+        if (opportunityRepository.existsByContact_Id(id)) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Cannot delete a contact with associated opportunities"
+            );
+        }
+
+        contactRepository.delete(contact);
     }
 
     private Contact findContact(Long id) {
@@ -66,6 +79,25 @@ public class ContactService {
     }
 
     private void applyRequest(Contact contact, ContactRequest request) {
+
+        if (contact.getId() != null) {
+            Long companyId = request.companyId();
+
+            boolean conflict = companyId == null
+                ? opportunityRepository
+                    .existsByContact_IdAndCompanyIsNotNull(contact.getId())
+                : opportunityRepository
+                    .existsByContact_IdAndCompanyIsNotNullAndCompany_IdNot(
+                        contact.getId(), companyId);
+
+            if (conflict) {
+                throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Company change conflicts with associated opportunities"
+                );
+            }
+        }
+
         contact.setFirstName(request.firstName());
         contact.setLastName(request.lastName());
         contact.setEmail(request.email());
