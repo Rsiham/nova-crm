@@ -15,7 +15,7 @@ import java.util.Locale;
 import java.nio.charset.StandardCharsets;
 
 @Component
-@Profile("local")
+@Profile({"local", "bootstrap"})
 public class AdminInitializer implements ApplicationRunner {
 
     private final UserRepository repository;
