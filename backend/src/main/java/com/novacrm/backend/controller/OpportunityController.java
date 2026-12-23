@@ -16,7 +16,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/opportunities")
-@CrossOrigin(origins = "http://localhost:5173")
 public class OpportunityController {
 
     private final OpportunityService service;

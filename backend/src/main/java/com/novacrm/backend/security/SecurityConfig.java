@@ -37,6 +37,10 @@ import java.util.List;
 @Configuration
 public class SecurityConfig {
 
+    @Value("${app.cors.allowed-origins}")
+    private String allowedOrigins;
+
+
     @Bean
     public SecretKey jwtSecretKey(
         @Value("${app.jwt.secret}") String secret
@@ -172,7 +176,10 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOrigins(
-            List.of("http://localhost:5173")
+            java.util.Arrays.stream(allowedOrigins.split(","))
+                .map(String::trim)
+                .filter(origin -> !origin.isEmpty())
+                .toList()
         );
 
         config.setAllowedMethods(
