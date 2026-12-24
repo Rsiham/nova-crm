@@ -22,6 +22,21 @@ to frontend development, security, testing, containerization
 and continuous integration.
 
 
+## Live Demo
+
+- Application: https://novacrm-frontend.onrender.com
+- Demo email: demo@novacrm.example
+- Password: Available upon request
+- Access: Read-only recruiter account
+- Hosting: Render and Neon PostgreSQL
+
+Explore 68 fictional business records across all CRM modules.
+
+Write operations are restricted by backend authorization.
+
+Note: The initial request may take one to two minutes
+because of Render's free-tier cold start.
+
 ## Application Preview
 
 ### Dashboard
@@ -273,7 +288,8 @@ portfolio demonstrations.
 
 - JWT-based stateless authentication.
 - BCrypt password hashing.
-- ADMIN and USER roles.
+- ADMIN, USER and DEMO roles.
+- Read-only recruiter access.
 - Protected frontend routes.
 - Server-side request validation.
 - Environment-based secret management.
@@ -283,13 +299,13 @@ portfolio demonstrations.
 - Database and backend ports are not published to the host
   in the Docker Compose configuration.
 
-This project is intended for local portfolio demonstration.
+This project is publicly deployed for portfolio demonstration using fictional data.
 Additional security hardening would be required before
 public production deployment.
 
 ## Testing and Continuous Integration
 
-The project includes 46 targeted automated backend tests
+The project includes targeted automated backend tests
 covering business services, authentication, JWT handling
 and API security.
 
@@ -351,7 +367,7 @@ nova-crm/
 
 ## Current Scope and Future Improvements
 
-The core CRM features are implemented and running locally.
+The core CRM features are deployed on Render with Neon PostgreSQL.
 
 Potential improvements include:
 
@@ -361,7 +377,7 @@ Potential improvements include:
 - Refresh token management.
 - Login rate limiting.
 - Audit logging.
-- Production cloud deployment.
+- Production monitoring and operational hardening.
 
 ## Author
 
