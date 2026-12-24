@@ -1,3 +1,4 @@
+import { useAuth } from '../context/AuthContext'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CircleCheck } from 'lucide-react'
@@ -17,11 +18,12 @@ export default function UpcomingTasks({
   total,
   onComplete,
 }: UpcomingTasksProps) {
+  const { canEdit } = useAuth()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
   async function completeTask(id: number) {
-    if (busy) return
+    if (busy || !canEdit) return
 
     setBusy(true)
     setError('')
@@ -62,7 +64,7 @@ export default function UpcomingTasks({
             <input
               type="checkbox"
               checked={false}
-              disabled={busy}
+              disabled={busy || !canEdit}
               onChange={() => completeTask(task.id)}
             />
 

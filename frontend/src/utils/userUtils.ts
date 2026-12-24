@@ -18,6 +18,8 @@ export function getFullName(user: User | null): string {
 export function getRoleLabel(user: User | null): string {
   if (!user) return ''
 
+  if (user.role === 'DEMO') return 'Demo - Read Only'
+
   return user.role === 'ADMIN'
     ? 'Administrator'
     : 'User'

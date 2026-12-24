@@ -189,4 +189,61 @@ class SecurityIntegrationTest {
 
         verifyNoInteractions(contactService);
     }
+
+    @Test
+    void shouldAllowDemoToReadContacts() throws Exception {
+        when(contactService.getAllContacts())
+            .thenReturn(List.of());
+
+        mockMvc.perform(
+            get("/api/contacts")
+                .header("Authorization",
+                    "Bearer " + token("DEMO"))
+        ).andExpect(status().isOk());
+    }
+
+    @Test
+    void shouldAllowDemoToReadSettings() throws Exception {
+        when(settingsService.getSettings())
+            .thenReturn(settings());
+
+        mockMvc.perform(
+            get("/api/settings")
+                .header("Authorization",
+                    "Bearer " + token("DEMO"))
+        ).andExpect(status().isOk());
+    }
+
+    @Test
+    void shouldRejectDemoWritingContacts() throws Exception {
+        String bearer = "Bearer " + token("DEMO");
+
+        mockMvc.perform(post("/api/contacts")
+            .header("Authorization", bearer))
+            .andExpect(status().isForbidden());
+
+        mockMvc.perform(put("/api/contacts/1")
+            .header("Authorization", bearer))
+            .andExpect(status().isForbidden());
+
+        mockMvc.perform(delete("/api/contacts/1")
+            .header("Authorization", bearer))
+            .andExpect(status().isForbidden());
+
+        verifyNoInteractions(contactService);
+    }
+
+    @Test
+    void shouldRejectDemoUpdatingSettings() throws Exception {
+        mockMvc.perform(
+            put("/api/settings")
+                .header("Authorization",
+                    "Bearer " + token("DEMO"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(settingsJson())
+        ).andExpect(status().isForbidden());
+
+        verifyNoInteractions(settingsService);
+    }
+
 }

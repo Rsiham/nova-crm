@@ -1,3 +1,4 @@
+import { useAuth } from '../context/AuthContext'
 import { useEffect, useState } from 'react';
 import {
   Plus,
@@ -38,6 +39,7 @@ const statusLabels: Record<TaskStatus, string> = {
 };
 
 export default function Tasks() {
+  const { canEdit } = useAuth()
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -193,7 +195,7 @@ export default function Tasks() {
         <button
           className="tasks-add-button"
           onClick={openCreate}
-          disabled={busy || loading}
+          disabled={!canEdit || busy || loading}
         >
           <Plus size={18} /> Add Task
         </button>
@@ -274,7 +276,7 @@ export default function Tasks() {
               <div className="task-card-header">
                 <button
                   className="task-complete-button"
-                  disabled={busy || task.status === 'CANCELLED'}
+                  disabled={!canEdit || busy || task.status === 'CANCELLED'}
                   title="Toggle completion"
                   aria-label={`Toggle completion: ${task.title}`}
                   onClick={() =>
@@ -304,7 +306,7 @@ export default function Tasks() {
 
                 <button
                   className="task-icon-button"
-                  disabled={busy}
+                  disabled={!canEdit || busy}
                   aria-label={`Edit ${task.title}`}
                   onClick={() => openEdit(task)}
                 >
@@ -313,7 +315,7 @@ export default function Tasks() {
 
                 <button
                   className="task-icon-button task-delete"
-                  disabled={busy}
+                  disabled={!canEdit || busy}
                   aria-label={`Delete ${task.title}`}
                   onClick={() => handleDelete(task)}
                 >
@@ -341,7 +343,7 @@ export default function Tasks() {
                 <select
                   aria-label={`Status of ${task.title}`}
                   value={task.status}
-                  disabled={busy}
+                  disabled={!canEdit || busy}
                   onChange={(e) =>
                     changeStatus(task, e.target.value as TaskStatus)
                   }

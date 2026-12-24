@@ -24,8 +24,12 @@ public class WorkspaceSettingsService {
         this.repository = repository;
     }
 
+    @Transactional(readOnly = true)
     public WorkspaceSettingsResponse getSettings() {
-        return toResponse(findOrCreate());
+        return toResponse(
+            repository.findById(1L)
+                .orElseGet(WorkspaceSettings::new)
+        );
     }
 
     public WorkspaceSettingsResponse updateSettings(

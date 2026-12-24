@@ -5,6 +5,8 @@ export interface AuthContextValue {
   user: User | null
   isAuthenticated: boolean
   isAdmin: boolean
+  canEdit: boolean
+  isDemo: boolean
   login: (credentials: LoginRequest) => Promise<void>
   logout: () => void
 }

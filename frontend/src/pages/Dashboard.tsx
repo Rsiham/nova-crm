@@ -28,7 +28,7 @@ const formatMoney = (value: number) =>
   }).format(value)
 
 export default function Dashboard() {
-  const { user } = useAuth()
+  const { user, canEdit, isDemo } = useAuth()
   const [data, setData] = useState<DashboardData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -53,6 +53,7 @@ export default function Dashboard() {
   }, [])
 
   async function completeTask(id: number) {
+    if (!canEdit) return
     await updateTaskStatus(id, 'COMPLETED')
     const updated = await getDashboard()
     setData(updated)
@@ -72,6 +73,11 @@ export default function Dashboard() {
         <h1>Dashboard</h1>
         <p>Welcome back, {user?.firstName}!</p>
         <p>Here is your business overview.</p>
+        {isDemo && (
+          <p role="status">
+            Read-only demo — Explore NovaCRM with sample data.
+          </p>
+        )}
       </header>
 
       <div className="stats-grid">

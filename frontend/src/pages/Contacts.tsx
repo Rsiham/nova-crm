@@ -1,3 +1,4 @@
+import { useAuth } from '../context/AuthContext'
 import { useEffect, useState } from 'react'
 import { Search, Users, Plus, Pencil, Trash2 } from 'lucide-react'
 import type { Contact, ContactRequest } from '../types/contact'
@@ -6,6 +7,7 @@ import ContactForm from '../components/ContactForm'
 import './Contacts.css'
 
 export default function Contacts() {
+  const { canEdit } = useAuth()
   const [contacts, setContacts] = useState<Contact[]>([])
   const [editingContact, setEditingContact] =
     useState<Contact | null>(null)
@@ -110,7 +112,7 @@ export default function Contacts() {
         <button
           className="contact-primary-button add-contact-button"
           onClick={() => setShowForm(true)}
-          disabled={loading || !!error}
+          disabled={!canEdit || loading || !!error}
         >
           <Plus size={18} />
           Add Contact
@@ -209,7 +211,7 @@ export default function Contacts() {
                         className="edit-contact"
                         title="Edit contact"
                         aria-label="Edit contact"
-                        disabled={deleting}
+                        disabled={!canEdit || deleting}
                         onClick={() => setEditingContact(contact)}
                       >
                         <Pencil size={16} />
@@ -218,7 +220,7 @@ export default function Contacts() {
                         className="delete-contact"
                         title="Delete contact"
                         aria-label="Delete contact"
-                        disabled={deleting}
+                        disabled={!canEdit || deleting}
                         onClick={() => handleDelete(contact)}
                       >
                         <Trash2 size={16} />

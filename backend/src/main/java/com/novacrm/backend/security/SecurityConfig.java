@@ -100,7 +100,7 @@ public class SecurityConfig {
         converter.setJwtGrantedAuthoritiesConverter(jwt -> {
             String role = jwt.getClaimAsString("role");
 
-            if (!"ADMIN".equals(role) && !"USER".equals(role)) {
+            if (!"ADMIN".equals(role) && !"USER".equals(role) && !"DEMO".equals(role)) {
                 return List.of();
             }
 
@@ -143,11 +143,21 @@ public class SecurityConfig {
 
                 .requestMatchers(
                     HttpMethod.GET, "/api/settings"
-                ).hasAnyRole("ADMIN", "USER")
+                ).hasAnyRole("ADMIN", "USER", "DEMO")
 
                 .requestMatchers(
                     HttpMethod.GET, "/api/auth/me"
-                ).hasAnyRole("ADMIN", "USER")
+                ).hasAnyRole("ADMIN", "USER", "DEMO")
+
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/contacts", "/api/contacts/**",
+                    "/api/companies", "/api/companies/**",
+                    "/api/opportunities", "/api/opportunities/**",
+                    "/api/tasks", "/api/tasks/**",
+                    "/api/dashboard",
+                    "/api/analytics"
+                ).hasAnyRole("ADMIN", "USER", "DEMO")
 
                 .requestMatchers(
                     "/api/contacts", "/api/contacts/**",

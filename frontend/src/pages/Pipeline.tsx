@@ -1,3 +1,4 @@
+import { useAuth } from '../context/AuthContext'
 import { useEffect, useState } from 'react'
 import {
   Building2,
@@ -46,6 +47,7 @@ const formatMoney = (amount: number) =>
   }).format(amount)
 
 export default function Pipeline() {
+  const { canEdit } = useAuth()
   const [opportunities, setOpportunities] =
     useState<Opportunity[]>([])
 
@@ -202,7 +204,7 @@ export default function Pipeline() {
 
         <button
           className="pipeline-add-button"
-          disabled={loading || moving || deleting || showForm}
+          disabled={!canEdit || loading || moving || deleting || showForm}
           onClick={() => {
             setEditingOpportunity(null)
             setShowForm(true)
@@ -281,6 +283,7 @@ export default function Pipeline() {
                     }
                   }}
                   onDrop={event => {
+                    if (!canEdit) return
                     event.preventDefault()
 
                     if (draggedId !== null) {
@@ -312,7 +315,7 @@ export default function Pipeline() {
                     <article
                       key={deal.id}
                       className="pipeline-deal"
-                      draggable={!moving && !deleting && !showForm}
+                      draggable={canEdit && !moving && !deleting && !showForm}
                       onDragStart={event => {
                         setDraggedId(deal.id)
                         event.dataTransfer.setData(
@@ -359,7 +362,7 @@ export default function Pipeline() {
                       <select
                         aria-label={`Stage of ${deal.title}`}
                         value={deal.stage}
-                        disabled={moving || deleting || showForm}
+                        disabled={!canEdit || moving || deleting || showForm}
                         onChange={event =>
                           void moveOpportunity(
                             deal.id,
@@ -382,7 +385,7 @@ export default function Pipeline() {
                           type="button"
                           title="Edit opportunity"
                           aria-label={`Edit ${deal.title}`}
-                          disabled={moving || deleting || showForm}
+                          disabled={!canEdit || moving || deleting || showForm}
                           onClick={() => {
                             setEditingOpportunity(deal)
                             setShowForm(true)
@@ -397,7 +400,7 @@ export default function Pipeline() {
                           className="pipeline-delete-button"
                           title="Delete opportunity"
                           aria-label={`Delete ${deal.title}`}
-                          disabled={moving || deleting || showForm}
+                          disabled={!canEdit || moving || deleting || showForm}
                           onClick={() => void handleDelete(deal)}
                         >
                           <Trash2 size={15} />

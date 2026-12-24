@@ -75,6 +75,8 @@ export function AuthProvider({
         user,
         isAuthenticated: user !== null,
         isAdmin: user?.role === 'ADMIN',
+        canEdit: user?.role === 'ADMIN' || user?.role === 'USER',
+        isDemo: user?.role === 'DEMO',
         login,
         logout,
       }}

@@ -1,3 +1,4 @@
+import { useAuth } from '../context/AuthContext'
 import { useEffect, useState } from 'react'
 import {
   Search, Building2, Plus, Pencil,
@@ -14,6 +15,7 @@ import CompanyForm from '../components/CompanyForm'
 import './Companies.css'
 
 export default function Companies() {
+  const { canEdit } = useAuth()
   const [companies, setCompanies] = useState<Company[]>([])
   const [editingCompany, setEditingCompany] =
     useState<Company | null>(null)
@@ -121,7 +123,7 @@ export default function Companies() {
         <button
           className="company-primary-button add-company-button"
           onClick={() => setShowForm(true)}
-          disabled={loading || !!error || deleting}
+          disabled={!canEdit || loading || !!error || deleting}
         >
           <Plus size={18} />
           Add Company
@@ -191,7 +193,7 @@ export default function Companies() {
                   className="edit-company"
                   title="Edit company"
                   aria-label={`Edit ${company.name}`}
-                  disabled={deleting}
+                  disabled={!canEdit || deleting}
                   onClick={() => setEditingCompany(company)}
                 >
                   <Pencil size={16} />
@@ -201,7 +203,7 @@ export default function Companies() {
                   className="delete-company"
                   title="Delete company"
                   aria-label={`Delete ${company.name}`}
-                  disabled={deleting}
+                  disabled={!canEdit || deleting}
                   onClick={() => handleDelete(company)}
                 >
                   <Trash2 size={16} />
